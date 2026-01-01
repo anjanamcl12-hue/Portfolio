@@ -1,0 +1,474 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+  background-color: white;
+  color: rgb(30, 25, 25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 600;
+  text-decoration: none;
+  color: rgb(91, 89, 89);
+}
+
+.logo:hover {
+  color: rgb(182, 85, 11);
+}
+
+.navbar a {
+  font-size: 18px;
+  margin-left: 35px;
+  text-decoration: none;
+  font-weight: 500;
+  color: yellowgreen;
+  position: relative;
+}
+
+.navbar a:hover {
+  color: rgb(182, 85, 11);
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: rgb(182, 85, 11);
+  transition: width 0.3s ease;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+.hero {
+  min-height: 100vh;
+  padding: 140px 10% 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hcontent {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start; 
+}
+.hcontent h1 {
+  font-size: 56px;
+  font-weight: 700;
+  color: rgb(71, 50, 50);
+  white-space: nowrap;
+}
+.hcontent h1 {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hcontent h1:hover {
+  color: rgb(244, 243, 242);
+  transform: translateX(6px);
+}
+.hcontent h1,
+.hcontent h3 {
+  position: relative;
+  overflow: hidden;
+}
+
+.hcontent h1::before,
+.hcontent h3::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  animation: showRight 1s ease forwards;
+}
+
+.hcontent h1::before {
+  animation-delay: 1s;
+}
+
+.hcontent h3::before {
+  animation-delay: 1.3s;
+}
+
+@keyframes showRight {
+  to {
+    width: 0;
+  }
+}
+
+
+.hcontent h3 {
+  font-size: 32px;
+  font-weight: 700;
+  color: rgb(191, 217, 20);
+  margin-top: 8px;
+}
+.hcontent h3 {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hcontent h3:hover {
+  color: rgb(182, 85, 11);
+  transform: translateX(6px); 
+}
+
+.hcontent p {
+  max-width: 520px;
+  margin: 15px 0 25px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: paraShow 0.8s ease forwards;
+  animation-delay: 0.6s;
+}
+.hcontent p {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hcontent p:hover {
+  color: rgb(182, 85, 11);
+  transform: translateX(4px);
+}
+
+
+@keyframes paraShow {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 140px 10% 80px; 
+    min-height: 100vh;
+}
+
+ 
+.btn-resume {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding: 12px 28px;
+  border: 2px solid yellowgreen;
+  border-radius: 30px;
+  background: transparent;
+  text-decoration: none;
+
+  display: inline-flex;
+  align-items: center;
+  margin-top: 18px;
+  margin-bottom: 14px;
+
+
+.social {
+  margin-top: 4px;
+}
+}
+.btn-resume i {
+  margin-left: 10px;
+  font-size: 16px;
+  color: yellowgreen;
+  z-index: 2;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-resume:hover i {
+  color: white;
+  transform: translateY(2px);
+}
+
+
+.btn-resume span {
+  position: relative;
+  z-index: 2;
+  color: yellowgreen;
+  transition: color 0.3s ease;
+}
+
+.btn-resume::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: grey;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.btn-resume:hover::before {
+  transform: translateX(0);
+}
+
+.btn-resume:hover span {
+  color: white;
+}
+.btn-resume {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 1s;
+}
+
+.social {
+  display: flex;
+  gap: 14px;
+    margin-top: 4px;
+}
+
+.social a {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+  line-height: 1;
+  box-sizing: border-box;
+  text-decoration: none;
+
+  border-radius: 50%;
+  border: 2px solid yellowgreen;
+
+  font-size: 18px;
+  color: yellowgreen;
+  background: transparent;
+
+  transition: all 0.3s ease;
+}
+
+.social a:hover {
+  background: grey;
+  color: white;
+  border-color: grey;
+}
+.social {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 1.15s;
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.proimage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-right: 80px;
+  display: flex ;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start ;
+}
+
+.proimage .btn-resume {
+  margin-top: 20px;
+}
+
+.proimage img {
+  margin-bottom: 20px;     
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: translateY(-60px);
+}
+.proimage img {
+  transition: opacity 0.4s ease;
+}
+
+.proimage img:hover {
+  opacity: 0.75;
+}
+.skills-section {
+  min-height: 100vh;
+  padding: 120px 10%;
+  background-color: white;
+}
+
+.skills-section h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: rgb(71, 50, 50);
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.skill-box {
+  padding: 14px 26px;
+  border: 2px solid yellowgreen;
+  border-radius: 30px;
+  font-size: 16px;
+  color: yellowgreen;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+.skill-box:hover {
+  background-color: grey;
+  color: white;
+  border-color: grey;
+  transform: translateY(-4px);
+}
+.skill-box {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: skillFadeUp 0.6s ease forwards;
+}
+
+.skill-box:nth-child(1) { animation-delay: 0.1s; }
+.skill-box:nth-child(2) { animation-delay: 0.2s; }
+.skill-box:nth-child(3) { animation-delay: 0.3s; }
+.skill-box:nth-child(4) { animation-delay: 0.4s; }
+.skill-box:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes skillFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contact-section {
+  min-height: 100vh;
+  padding: 100px 20px;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+}
+
+#contact {
+  scroll-margin-top: 80px;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+#contact {
+  scroll-margin-top: 90px;
+}
+.contact-section {
+  min-height: 100vh;
+  padding: 120px 10%;
+  background-color: #f9f9f9;
+}
+.contact-section form {
+  max-width: 420px;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+.contact-section h2 {
+  font-size: 28px;
+  margin-bottom: 25px;
+  color: #333;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #555;
+}
+.form-group input,
+.form-group textarea {
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: yellowgreen;
+  box-shadow: 0 0 0 2px rgba(154, 205, 50, 0.2);
+}
+.form-group textarea {
+  resize: none;
+  min-height: 100px;
+}
+.contact-section button {
+  margin-top: 10px;
+  padding: 10px 0;
+  width: 100%;
+  background-color: yellowgreen;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.contact-section button:hover {
+  background-color: #555652;
+}
+
+@keyframes showRight {
+  100%{
+    width: 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
